@@ -6,13 +6,17 @@
 - Rule (source): per PO answer N
 
 ## Steps to reproduce
+
 1. TODO
 
 ## Expected result
+
 TODO
 
 ## Actual result
+
 TODO
 
 ## Evidence
+
 Screenshot, request and response (status and body).

@@ -27,8 +27,13 @@ Configuration comes from .env (BASE_URL, QA_EMAIL, QA_PASSWORD); see .env.exampl
 - Warm-up in global-setup.ts: staging sleeps when idle; one long-timeout request wakes it before the first test.
 - No retries: a retry can hide a flaky test.
 - Money in cents: avoids floating point errors in the expected values.
+- test.fail() marks a confirmed bug: the test passes while the bug exists and starts failing when it is fixed, so the marker is then removed.
+- Below the code minimum the app answers 422. The PO did not define this, so it is recorded as observed behaviour in docs/po-answers.md.
 
 ## Status
 
 All 26 tests (API and UI) pass against the staging URL. Seven of them document the six confirmed bugs with test.fail(): they pass while the bug exists and start failing when it is fixed (see docs/bug-reports/bug-reports.md). BUG-01 has two tests, one per rounding case.
+
 Deliverables are in docs/: test plan, PO answers, bug reports, written answers and AI usage note.
+
+To run the UI tests with Microsoft Edge instead of the downloaded Chromium, set BROWSER_CHANNEL=msedge.

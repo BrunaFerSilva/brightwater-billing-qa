@@ -1,4 +1,3 @@
-/** Error format confirmed by the PO (answer 11): { error: { code, message } }. */
 export interface ApiErrorBody {
   error: { code: string; message: string };
 }

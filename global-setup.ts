@@ -7,12 +7,7 @@ const RETRY_DELAY_MS = 3_000;
 
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
-/**
- * The staging server sleeps when idle and the first request can take about a minute.
- * Wake it up once here, with a long timeout, so no individual test pays for it.
- * Waking up also restores the seed data, so we reset explicitly afterwards.
- */
-export default async function globalSetup(): Promise<void> {
+export default async function wakeUpStagingAndResetData(): Promise<void> {
   const api = await request.newContext({ baseURL: env.baseUrl });
   const deadline = Date.now() + WAKE_UP_BUDGET_MS;
   let lastError: unknown;
@@ -34,7 +29,9 @@ export default async function globalSetup(): Promise<void> {
       }
       await sleep(RETRY_DELAY_MS);
     }
-    throw new Error(`Staging did not wake up within ${WAKE_UP_BUDGET_MS / 1000}s: ${String(lastError)}`);
+    throw new Error(
+      `Staging did not wake up within ${WAKE_UP_BUDGET_MS / 1000}s: ${String(lastError)}`,
+    );
   } finally {
     await api.dispose();
   }

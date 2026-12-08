@@ -12,12 +12,15 @@
     "test:ui": "playwright test --project=ui",
     "report": "playwright show-report",
     "typecheck": "tsc --noEmit",
-    "install:browsers": "playwright install chromium"
+    "install:browsers": "playwright install chromium",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.11",
     "dotenv": "^18.0.10",
+    "prettier": "^3.10.2",
     "typescript": "^7.0.2"
   }
 }

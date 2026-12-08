@@ -4,13 +4,9 @@ import { env } from './src/config/env';
 export default defineConfig({
   testDir: './tests',
 
-  // The staging reset endpoint is global: it restores the seed data for everyone.
-  // Running tests in parallel would let one test's reset wipe another test's state,
-  // so the suite runs serially. Each test resets the data itself (see cleanState).
   fullyParallel: false,
   workers: 1,
 
-  // No retries: a retry can hide a flaky test. Fix the cause instead.
   retries: 0,
   forbidOnly: !!process.env.CI,
 

@@ -9,16 +9,21 @@ import {
   type CodeRule,
 } from '../../src/data/discount-rules';
 
-// Tests marked test.fail() document a confirmed bug (see docs/bug-reports).
-// They pass while the bug exists and start failing when it is fixed: then remove the marker.
-
 test.describe('apply a valid code', () => {
   const cases = [
     { name: 'LOYAL5 (5%) on an open invoice', rule: CODES.loyal5, invoice: INVOICES.acme120 },
     { name: 'SAVE25 (fixed amount)', rule: CODES.save25, invoice: INVOICES.acme120 },
     { name: 'WELCOME10 (10%) above the minimum', rule: CODES.welcome10, invoice: INVOICES.acme500 },
-    { name: 'BIGDEAL50 is capped at the per-code limit', rule: CODES.bigdeal50, invoice: INVOICES.hooli750 },
-    { name: 'LOYAL5 on an overdue invoice', rule: CODES.loyal5, invoice: INVOICES.overdueGlobex1200 },
+    {
+      name: 'BIGDEAL50 is capped at the per-code limit',
+      rule: CODES.bigdeal50,
+      invoice: INVOICES.hooli750,
+    },
+    {
+      name: 'LOYAL5 on an overdue invoice',
+      rule: CODES.loyal5,
+      invoice: INVOICES.overdueGlobex1200,
+    },
   ] as const;
 
   for (const { name, rule, invoice } of cases) {
@@ -81,15 +86,20 @@ test.describe('rejected codes', () => {
     const response = await api.applyCode(INVOICES.paidStark2000.id, CODES.loyal5.code);
 
     expect(response.status()).toBe(EXPECTED_ERRORS.alreadyPaid.status);
-    expect(((await response.json()) as ApiErrorBody).error.code).toBe(EXPECTED_ERRORS.alreadyPaid.code);
+    expect(((await response.json()) as ApiErrorBody).error.code).toBe(
+      EXPECTED_ERRORS.alreadyPaid.code,
+    );
   });
 
-  // The PO did not define status and message for this case: 422 is the observed behaviour.
-  test('invoice below the code minimum is rejected', async ({ api }) => {
+  test('invoice below the code minimum is rejected with the observed 422 (not defined by the PO)', async ({
+    api,
+  }) => {
     const response = await api.applyCode(INVOICES.initech20.id, CODES.welcome10.code);
 
     expect(response.status()).toBe(EXPECTED_ERRORS.belowMinimum.status);
-    expect(((await response.json()) as ApiErrorBody).error.code).toBe(EXPECTED_ERRORS.belowMinimum.code);
+    expect(((await response.json()) as ApiErrorBody).error.code).toBe(
+      EXPECTED_ERRORS.belowMinimum.code,
+    );
   });
 
   test('the same code twice on one invoice: 409', async ({ api }) => {
@@ -103,8 +113,8 @@ test.describe('rejected codes', () => {
 
 test.describe('known bugs', () => {
   const roundingCases: { rule: CodeRule; invoice: { id: string; amountCents: number } }[] = [
-    { rule: CODES.welcome10, invoice: INVOICES.globex5555 }, // 555.5 cents rounds to 556 (PO example)
-    { rule: CODES.loyal5, invoice: INVOICES.globex5555 }, // 277.75 cents rounds to 278
+    { rule: CODES.welcome10, invoice: INVOICES.globex5555 },
+    { rule: CODES.loyal5, invoice: INVOICES.globex5555 },
   ];
 
   for (const { rule, invoice } of roundingCases) {
@@ -139,8 +149,13 @@ test.describe('known bugs', () => {
     expect(response.status()).toBe(EXPECTED_ERRORS.onePerInvoice.status);
   });
 
-  test('BUG-04 a single-use code can be paid on two invoices of the same customer', async ({ api }) => {
-    test.fail(true, 'BUG-04: WELCOME10 is single use per customer, but the second payment is accepted');
+  test('BUG-04 a single-use code can be paid on two invoices of the same customer', async ({
+    api,
+  }) => {
+    test.fail(
+      true,
+      'BUG-04: WELCOME10 is single use per customer, but the second payment is accepted',
+    );
     await api.applyCode(INVOICES.acme120.id, CODES.welcome10.code);
     await api.applyCode(INVOICES.acme500.id, CODES.welcome10.code);
     const first = await api.pay(INVOICES.acme120.id, 'card');

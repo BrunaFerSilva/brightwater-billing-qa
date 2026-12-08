@@ -1,6 +1,5 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 
-/** Invoice detail screen with the discount code field (BW-1427). No CSS classes: roles, labels and texts. */
 export class InvoicePage {
   readonly codeInput: Locator;
   readonly applyButton: Locator;
