@@ -1,0 +1,23 @@
+{
+  "name": "brightwater-billing-qa",
+  "version": "0.1.0",
+  "private": true,
+  "description": "BW-1427 discount code: Playwright + TypeScript test project (UI and API)",
+  "scripts": {
+    "pretest": "node scripts/ensure-env.mjs",
+    "test": "playwright test",
+    "pretest:api": "node scripts/ensure-env.mjs",
+    "test:api": "playwright test --project=api",
+    "pretest:ui": "node scripts/ensure-env.mjs",
+    "test:ui": "playwright test --project=ui",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit",
+    "install:browsers": "playwright install chromium"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "dotenv": "^18.0.10",
+    "typescript": "^7.0.2"
+  }
+}
